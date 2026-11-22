@@ -31,7 +31,7 @@ extension WinterCoordinator {
             s.snowballs.additionalSnowmen.append(DesktopSnowman(position:Vec(x,decorations.groundY(x,display:d,surfaces:surfaces)-model.height*0.441),radii:radii))
             saveSnowman(d.id)
         }
-        if id == .snowmanBuild {
+        if id == .snowmanBuild,config.accumulationRate>0 {
             config.stories.allowSnowmanCreation=true
             let key="ground-"+d.id
             if surfaces.surfaces[key]==nil {surfaces.surfaces[key]=SnowSurface(id:key,screenID:d.id,frame:Rect(d.rect.x,d.rect.maxY-2,d.rect.width,1),maxHeight:42)}

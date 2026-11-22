@@ -133,7 +133,13 @@ final class WinterCoordinator {
         config.validate()
         director.focus=config.mode == .focus; director.reducedMotion=config.reducedMotion || NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         if director.focus || director.reducedMotion { finishSculpting();cancelCleaning();director.cancelAll(); decorations.cancelTransient(); surfaces.surfaces["dock"]?.sweepFraction=nil; input.stop(); config.interaction=false }
-        for key in Array(surfaces.surfaces.keys) { surfaces.surfaces[key]?.setMaximum(key.hasPrefix("ground-") ? config.groundHeight:key.hasPrefix("tree-") ? 2:key.hasPrefix("sculpt-") ? 10:config.accumulationHeight) }
+        if config.accumulationRate == 0 {
+            surfaces.surfaces.removeAll()
+            lastVisibleSnow.removeAll()
+            pendingSnow.removeAll()
+        } else {
+            for key in Array(surfaces.surfaces.keys) { surfaces.surfaces[key]?.setMaximum(key.hasPrefix("ground-") ? config.groundHeight:key.hasPrefix("tree-") ? 2:key.hasPrefix("sculpt-") ? 10:config.accumulationHeight) }
+        }
         let hide=paused || sleeping || sessionInactive
         for d in displays {
             d.hide(hide)
@@ -182,7 +188,7 @@ final class WinterCoordinator {
         }
         for d in displays {
             let key="ground-"+d.id
-            if config.groundSnow {
+            if config.groundSnow && config.accumulationRate>0 {
                 let frame=Rect(d.rect.x,d.rect.maxY-2,d.rect.width,1)
                 if surfaces.surfaces[key] == nil {surfaces.surfaces[key]=SnowSurface(id:key,screenID:d.id,frame:frame,maxHeight:config.groundHeight)}
                 if surfaces.surfaces[key]?.frame != frame {_=surfaces.surfaces[key]?.resize(to:frame,dt:0.1)}
@@ -266,7 +272,7 @@ final class WinterCoordinator {
     func syncSurfaces(now: Double) {
         let windows=interactionWindows,valid=Set(windows.map(\.id))
         for key in Array(surfaces.surfaces.keys) where key.hasPrefix("window-") && (!valid.contains(key) || !config.windowSnow) {surfaces.surfaces.removeValue(forKey:key);lastVisibleSnow.removeValue(forKey:key)}
-        guard config.windowSnow else {return}
+        guard config.windowSnow,config.accumulationRate>0 else {return}
         for w in windows {
             guard let display=displays.first(where: { $0.rect.contains(w.frame.center) }) ?? displays.first(where: { $0.rect.intersects(w.frame) }) else {continue}
             let frame=Rect(w.frame.x+2,w.frame.y+0.5,max(1,w.frame.width-4),w.frame.height)

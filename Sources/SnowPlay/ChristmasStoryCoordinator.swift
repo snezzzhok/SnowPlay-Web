@@ -78,7 +78,7 @@ extension WinterCoordinator {
 extension DecorationManager {
     func updateBranchSurfaces(display d:DisplayOverlay,state s:DecorationState,config:Configuration,surfaces:SurfaceManager){
         let prefix="tree-"+d.id+"-branch-",keys=surfaces.surfaces.keys.filter{$0.hasPrefix(prefix)}
-        guard config.tree,let tree=s.tree,!s.treeRemoving,config.mode != .focus else{
+        guard config.accumulationRate>0,config.tree,let tree=s.tree,!s.treeRemoving,config.mode != .focus else{
             for key in keys {if let old=surfaces.surfaces.removeValue(forKey:key),old.volume>0 {onSnowFall?(SnowFallEvent([SnowChunk(old.frame.center,Vec(0,12),old.volume,fallsToGround:true)]),d.id)}};return
         }
         for (i,row) in [(0,0.35),(1,0.55),(2,0.75)] {

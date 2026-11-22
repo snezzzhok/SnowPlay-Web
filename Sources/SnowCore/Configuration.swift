@@ -85,7 +85,7 @@ public struct Configuration: Codable, Equatable {
         snowSpeed=clamp(snowSpeed,0.25,2.5)
         intensity=clamp(intensity,0,1); windAngle=clamp(windAngle,-90,90); windStrength=clamp(windStrength,0,1)
         windowEffectDuration=clamp(windowEffectDuration,3,5)
-        accumulationRate=accumulationRate.isFinite ? clamp(accumulationRate,0.1,5):1
+        accumulationRate=accumulationRate.isFinite ? clamp(accumulationRate,0,5):1
         accumulationHeight=clamp(accumulationHeight,0,12); maxParticles=min(SnowfallDensity.maximumParticles,max(0,maxParticles)); fps=min(60,max(15,fps))
         automaticCleaning=automaticCleaning == 0 ? 0 : clamp(automaticCleaning,15,86400)
         bulbSpacing=clamp(bulbSpacing,15,25); bulbSize=clamp(bulbSize,7,20); bulbBrightness=clamp(bulbBrightness,0.6,1); garlandSag=clamp(garlandSag,0,30)

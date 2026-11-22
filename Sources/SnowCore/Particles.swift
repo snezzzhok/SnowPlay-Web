@@ -93,7 +93,7 @@ public final class ParticleEngine {
             }
             particles[i].rotation+=particles[i].spin*visualDT
             let contact=particles[i].clump ? Vec(0,particles[i].size*0.42):Vec()
-            if max(old.y,particles[i].position.y)+contact.y>=collisionCeiling,let (id,f)=surfaces.collision(from:old+contact,to:particles[i].position+contact,occluders:occluders,groundOnly:particles[i].fallsToGround) {
+            if config.accumulationRate>0,max(old.y,particles[i].position.y)+contact.y>=collisionCeiling,let (id,f)=surfaces.collision(from:old+contact,to:particles[i].position+contact,occluders:occluders,groundOnly:particles[i].fallsToGround) {
                 // Compensate visual slowdown: deposition stays continuous in real time.
                 let accepted:Double
                 if particles[i].fallsToGround {accepted=surfaces.surfaces[id]?.depositImpact(at:f,volume:particles[i].snowVolume) ?? 0}
