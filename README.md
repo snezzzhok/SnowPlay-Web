@@ -2,15 +2,17 @@
 
 ## Скачать и запустить
 
-**[SnowPlay для macOS в GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases)** · [Открыть в браузере](https://snezzzhok.github.io/SnowPlay-Web/)
+**[⬇ Скачать SnowPlay для macOS](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip)** · [Открыть в браузере](https://snezzzhok.github.io/SnowPlay-Web/)
 
-Опубликованный архив `SnowPlay-macOS.zip` подходит для **macOS 13 или новее** на **Apple Silicon и Intel**. Если в Releases пока нет архива, доступна браузерная версия.
+Требуется **macOS 13 или новее**. Архив подходит для **Apple Silicon и Intel**.
 
-1. В разделе **Assets** последнего релиза скачайте `SnowPlay-macOS.zip` и распакуйте его.
+1. Нажмите **Скачать SnowPlay для macOS**. В папке **Загрузки** дважды щёлкните по `SnowPlay-macOS.zip`, если он ещё не распакован. `SnowPlay.app` появится в той же папке.
 2. Перетащите `SnowPlay.app` в папку **Программы / Applications**.
 3. Откройте `SnowPlay` из этой папки.
 4. Нажмите **снежинку в строке меню** в верхней части экрана, чтобы открыть управление снегом, ёлкой, снеговиками и сценками. Значок может оказаться в скрытой части строки меню, если вы используете менеджер значков.
 5. Для выхода нажмите правой кнопкой на снежинку и выберите **Quit SnowPlay**.
+
+macOS может заблокировать первый запуск текущей сборки. Версия с нотариализацией Apple будет доступна в разделе [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases).
 
 Для снега на окнах и эффектов, учитывающих их расположение, откройте правой кнопкой меню снежинки → **Enable Window Accessibility…** и разрешите SnowPlay в **Конфиденциальность и безопасность → Универсальный доступ / Accessibility**. Затем перезапустите приложение. Обычный снег работает сразу после запуска.
 
@@ -20,7 +22,7 @@
 
 ### English quick start
 
-Open [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases) and download `SnowPlay-macOS.zip` from the latest release's **Assets**. Unzip it, move **SnowPlay.app** to **Applications**, and open it. The release supports Apple Silicon and Intel on macOS 13 or later. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit.
+**[Download SnowPlay for macOS](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip)**. Unzip it in **Downloads**, move **SnowPlay.app** to **Applications**, and open it. The app supports Apple Silicon and Intel on macOS 13 or later. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit. macOS may block the current build on first launch. The notarized version will be available in [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases).
 
 [Use SnowPlay in your browser](https://snezzzhok.github.io/SnowPlay-Web/) on Windows, Linux, or macOS.
 
@@ -44,7 +46,7 @@ Open [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases) and d
 
 ## Запуск macOS-приложения
 
-Кнопка **Code → Download ZIP** скачивает весь репозиторий. Готовый публичный архив для установки размещается в **Releases**.
+Для установки используйте ссылку **Скачать SnowPlay для macOS** в начале README. Меню **Code → Download ZIP** скачивает весь репозиторий.
 
 После локальной сборки приложение находится в `dist/SnowPlay.app`.
 
