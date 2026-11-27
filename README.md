@@ -8,11 +8,23 @@
 
 1. Нажмите **Скачать SnowPlay для macOS**. В папке **Загрузки** дважды щёлкните по `SnowPlay-macOS.zip`, если он ещё не распакован. `SnowPlay.app` появится в той же папке.
 2. Перетащите `SnowPlay.app` в папку **Программы / Applications**.
-3. Откройте `SnowPlay` из этой папки.
+3. Откройте `SnowPlay` из этой папки. Если появится **SnowPlay Not Opened**, см. шаги ниже.
 4. Нажмите **снежинку в строке меню** в верхней части экрана, чтобы открыть управление снегом, ёлкой, снеговиками и сценками. Значок может оказаться в скрытой части строки меню, если вы используете менеджер значков.
 5. Для выхода нажмите правой кнопкой на снежинку и выберите **Quit SnowPlay**.
 
-macOS может заблокировать первый запуск текущей сборки. Версия с нотариализацией Apple будет доступна в разделе [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases).
+### Если macOS показывает «SnowPlay Not Opened»
+
+У текущей сборки нет нотариализации Apple. Если в сообщении сказано, что Apple не удалось проверить SnowPlay, и вы скачали ZIP по ссылке выше, macOS позволяет вручную подтвердить запуск этого приложения. [Инструкция Apple](https://support.apple.com/ru-ru/102445).
+
+1. После попытки открыть SnowPlay из папки **Программы** закройте предупреждение кнопкой **Готово / Done**.
+2. Откройте ** → Системные настройки → Конфиденциальность и безопасность**. Прокрутите вниз до раздела **Безопасность**.
+3. Рядом с сообщением о **SnowPlay** нажмите **Всё равно открыть / Open Anyway** и подтвердите запуск. Если macOS запросит пароль или Touch ID, подтвердите действие.
+
+Кнопка доступна около часа после попытки запуска. Если она исчезла, снова откройте SnowPlay из **Программ** и вернитесь в настройки. После подтверждения macOS запомнит разрешение для этой копии приложения. [Руководство macOS](https://support.apple.com/en-us/guide/mac-help/mh40617/mac).
+
+Если сообщение говорит, что приложение повреждено или может навредить компьютеру, используйте браузерную версию. Выпуск с нотариализацией Apple появится в [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases).
+
+### Снег на окнах
 
 Для снега на окнах и эффектов, учитывающих их расположение, откройте правой кнопкой меню снежинки → **Enable Window Accessibility…** и разрешите SnowPlay в **Конфиденциальность и безопасность → Универсальный доступ / Accessibility**. Затем перезапустите приложение. Обычный снег работает сразу после запуска.
 
@@ -22,7 +34,9 @@ macOS может заблокировать первый запуск текущ
 
 ### English quick start
 
-**[Download SnowPlay for macOS](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip)**. Unzip it in **Downloads**, move **SnowPlay.app** to **Applications**, and open it. The app supports Apple Silicon and Intel on macOS 13 or later. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit. macOS may block the current build on first launch. The notarized version will be available in [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases).
+**[Download SnowPlay for macOS](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip)**. Unzip it in **Downloads**, move **SnowPlay.app** to **Applications**, and open it. The app supports Apple Silicon and Intel on macOS 13 or later. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit.
+
+If macOS says Apple couldn't verify SnowPlay and you downloaded the ZIP using the link above, dismiss the alert. Go to **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** for SnowPlay, and confirm. If macOS reports that SnowPlay is damaged or could harm your computer, use the browser version. [Apple Support](https://support.apple.com/en-us/102445).
 
 [Use SnowPlay in your browser](https://snezzzhok.github.io/SnowPlay-Web/) on Windows, Linux, or macOS.
 
