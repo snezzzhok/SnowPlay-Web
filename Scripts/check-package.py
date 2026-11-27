@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import plistlib
+import shutil
 import subprocess
 import struct
 import tempfile
@@ -19,7 +20,7 @@ def check(condition, message):
         raise RuntimeError(message)
 
 
-def verify(archive, smoke, architecture):
+def verify(archive, smoke, architecture, notarized=False):
     checksum = archive.with_name("SHA256SUMS.txt").read_text().split()
     check(len(checksum) == 2 and checksum[1] == archive.name, "Invalid checksum file")
     check(hashlib.sha256(archive.read_bytes()).hexdigest() == checksum[0], "ZIP checksum mismatch")
@@ -32,6 +33,8 @@ def verify(archive, smoke, architecture):
         check(info["LSMinimumSystemVersion"] == "13.0", "Unexpected minimum macOS version")
         subprocess.run(["lipo", str(binary), "-verify_arch", "arm64", "x86_64"], check=True)
         subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
+        if notarized:
+            verify_notarization(app)
         resources = app / "Contents/Resources/SnowPlay_SnowPlay.bundle/Resources"
         check((resources / "Web/index.html").is_file(), "Control panel missing from bundle")
         assets = resources / "SnowPlayAssets"
@@ -48,6 +51,17 @@ def verify(archive, smoke, architecture):
         print("PASS: ZIP checksum, universal executable, signature and bundled resources")
         if smoke:
             smoke_test(binary, work, architecture)
+
+
+def verify_notarization(app):
+    requirement = "anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists"
+    subprocess.run(["codesign", "--verify", "-R=" + requirement, str(app)], check=True)
+    subprocess.run(["xcrun", "stapler", "validate", str(app)], check=True)
+    if shutil.which("syspolicy_check"):
+        subprocess.run(["syspolicy_check", "distribution", str(app)], check=True)
+    else:
+        subprocess.run(["spctl", "--assess", "--type", "execute", "--verbose=2", str(app)], check=True)
+    print("PASS: Developer ID Application signature, stapled notary ticket and macOS distribution policy")
 
 
 def smoke_test(binary, work, architecture):
@@ -111,7 +125,8 @@ def smoke_test(binary, work, architecture):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", nargs="?", type=Path, default=Path("dist/SnowPlay-macOS.zip"))
+    parser.add_argument("--notarized", action="store_true", help="Require Developer ID, a stapled ticket and macOS policy acceptance")
     parser.add_argument("--smoke", action="store_true", help="Launch in an active macOS desktop session")
     parser.add_argument("--arch", choices=["arm64", "x86_64"], help="Architecture to use for --smoke")
     args = parser.parse_args()
-    verify(args.archive.resolve(), args.smoke, args.arch)
+    verify(args.archive.resolve(), args.smoke, args.arch, args.notarized)

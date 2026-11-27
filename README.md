@@ -2,19 +2,15 @@
 
 ## Скачать и запустить
 
-**[Скачать SnowPlay для macOS](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip)** · [SHA-256](dist/SHA256SUMS.txt)
+**[SnowPlay для macOS в GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases)** · [Открыть в браузере](https://snezzzhok.github.io/SnowPlay-Web/)
 
-Требуется **macOS 13 или новее**. Один архив подходит для **Apple Silicon (M1 и новее) и Intel**. Для готового приложения достаточно скачать ZIP, Xcode и другие инструменты разработки не требуются. Скачивание доступно без аккаунта GitHub.
+Опубликованный архив `SnowPlay-macOS.zip` подходит для **macOS 13 или новее** на **Apple Silicon и Intel**. Если в Releases пока нет архива, доступна браузерная версия.
 
-1. Скачайте архив по ссылке выше и откройте его двойным щелчком.
+1. В разделе **Assets** последнего релиза скачайте `SnowPlay-macOS.zip` и распакуйте его.
 2. Перетащите `SnowPlay.app` в папку **Программы / Applications**.
-3. Откройте `SnowPlay` из этой папки. Если macOS блокирует первый запуск, выполните шаги ниже.
+3. Откройте `SnowPlay` из этой папки.
 4. Нажмите **снежинку в строке меню** в верхней части экрана, чтобы открыть управление снегом, ёлкой, снеговиками и сценками. Значок может оказаться в скрытой части строки меню, если вы используете менеджер значков.
 5. Для выхода нажмите правой кнопкой на снежинку и выберите **Quit SnowPlay**.
-
-### Если macOS блокирует первый запуск
-
-Текущая сборка имеет подпись ad-hoc. После попытки открыть приложение перейдите в **Системные настройки → Конфиденциальность и безопасность → Безопасность**, найдите сообщение о SnowPlay, нажмите **Всё равно открыть / Open Anyway** и подтвердите запуск. На компьютере с корпоративными ограничениями может понадобиться помощь администратора. [Инструкция Apple](https://support.apple.com/en-us/102445).
 
 Для снега на окнах и эффектов, учитывающих их расположение, откройте правой кнопкой меню снежинки → **Enable Window Accessibility…** и разрешите SnowPlay в **Конфиденциальность и безопасность → Универсальный доступ / Accessibility**. Затем перезапустите приложение. Обычный снег работает сразу после запуска.
 
@@ -24,7 +20,7 @@
 
 ### English quick start
 
-[Download SnowPlay for macOS 13+](https://github.com/snezzzhok/SnowPlay-Web/raw/refs/heads/main/dist/SnowPlay-macOS.zip), unzip it, move **SnowPlay.app** to **Applications**, and open it. The download supports Apple Silicon and Intel. If macOS blocks the first launch, go to **System Settings → Privacy & Security → Open Anyway** after trying to open the app. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit. [Apple's first-launch instructions](https://support.apple.com/en-us/102445).
+Open [GitHub Releases](https://github.com/snezzzhok/SnowPlay-Web/releases) and download `SnowPlay-macOS.zip` from the latest release's **Assets**. Unzip it, move **SnowPlay.app** to **Applications**, and open it. The release supports Apple Silicon and Intel on macOS 13 or later. Click the **snowflake in the menu bar** to open the controls. Right-click it and choose **Quit SnowPlay** to exit.
 
 [Use SnowPlay in your browser](https://snezzzhok.github.io/SnowPlay-Web/) on Windows, Linux, or macOS.
 
@@ -42,13 +38,13 @@
 
 - Корневые `index.html`, JS/CSS, `assets/`, `web-tests/` и `checks/` — существующая публичная браузерная сцена. Её рабочие файлы сохранены.
 - `Sources/`, `Tests/`, `Package.swift`, `SnowPlay.xcodeproj/`, `Scripts/` — нативное macOS-приложение.
-- `dist/SnowPlay-macOS.zip` — готовая локальная сборка macOS с подписью ad-hoc.
+- `dist/SnowPlay-macOS.zip` — локальная сборка macOS с подписью ad-hoc для разработки.
 - `LegacyAssets/` — архив первоначальных моделей. Это имя не конфликтует с браузерной папкой `assets/` на macOS.
 - [Инструкции браузерной версии](Docs/Browser-Repository-README.md). `npm test` запускает её тесты; `swift test` — тесты нативного ядра.
 
 ## Запуск macOS-приложения
 
-Прямая ссылка и установка приведены в начале README. **Code → Download ZIP** скачивает весь проект. Готовое приложение лежит внутри него в `dist/SnowPlay-macOS.zip`; распакуйте также этот внутренний архив и перенесите приложение в Applications.
+Кнопка **Code → Download ZIP** скачивает весь репозиторий. Готовый публичный архив для установки размещается в **Releases**.
 
 После локальной сборки приложение находится в `dist/SnowPlay.app`.
 
@@ -56,7 +52,7 @@
 open dist/SnowPlay.app
 ```
 
-Снежинка в строке меню открывает пульт. Сервер работает на `127.0.0.1` со случайным портом. Эффекты работают, пока запущено приложение. Автозапуск добавляется вручную через настройки macOS. Текущий архив универсальный, macOS 13+, подпись ad-hoc. Developer ID и нотариализация требуют сертификата разработчика Apple.
+Снежинка в строке меню открывает пульт. Сервер работает на `127.0.0.1` со случайным портом. Эффекты работают, пока запущено приложение. Автозапуск добавляется вручную через настройки macOS.
 
 Для точной геометрии чужих окон и шапочек Dock нужен **Accessibility**: меню **Enable Window Accessibility…**, затем разрешение в System Settings → Privacy & Security → Accessibility. Для самого рисования снега дополнительное разрешение не нужно. Приватные API не используются.
 
@@ -99,7 +95,28 @@ SNOWPLAY_LOCAL_TOOLCHAIN_WORKAROUND=1 Scripts/package.sh
 
 `test-core.sh` использует XCTest при доступном Xcode. Для локального CLT предусмотрен assertion-адаптер. Шаблоны автоматизации находятся в [Docs/CI-Templates](Docs/CI-Templates).
 
-Для подписанного и нотариализованного выпуска задайте `SNOWPLAY_SIGN_IDENTITY` с установленным сертификатом Developer ID Application и `SNOWPLAY_NOTARY_PROFILE` с профилем `notarytool`, затем запустите `Scripts/package.sh`. Скрипт включает hardened runtime и timestamp, отправляет архив Apple и прикрепляет подтверждение к приложению перед созданием итогового ZIP.
+### Публичный релиз macOS
+
+Для выпуска нужны членство в Apple Developer Program, сертификат **Developer ID Application** с закрытым ключом и доступ к сервису нотариализации. [Настройка Developer ID](https://developer.apple.com/developer-id/) · [Нотариализация Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution).
+
+На Mac с установленным сертификатом создайте профиль `notarytool` в Связке ключей и соберите релиз. Для `SNOWPLAY_SIGN_IDENTITY` используйте имя сертификата или его SHA-1 из `security find-identity -v -p codesigning`.
+
+```sh
+xcrun notarytool store-credentials snowplay-release
+SNOWPLAY_SIGN_IDENTITY='Developer ID Application: Your Name (TEAMID)' \
+  SNOWPLAY_NOTARY_PROFILE=snowplay-release Scripts/package.sh --release
+python3 Scripts/check-package.py --notarized dist/release/SnowPlay-macOS.zip
+```
+
+Скрипт подписывает универсальную сборку с hardened runtime и защищённой меткой времени, дожидается статуса `Accepted` у Apple и прикрепляет билет к приложению. Перед выгрузкой результатов он распаковывает итоговый ZIP и проверяет подпись, билет и политику macOS. Для ручного релиза приложите `dist/release/SnowPlay-macOS.zip` и `dist/release/SHA256SUMS.txt` к черновику в GitHub Releases.
+
+[GitHub Actions](.github/workflows/release.yml) создаёт такой черновик при отправке тега `v*`. Для запуска добавьте следующие секреты в **Settings → Secrets and variables → Actions**.
+
+- `MACOS_CERTIFICATE_BASE64` — файл `.p12` с Developer ID Application и закрытым ключом, закодированный в Base64.
+- `MACOS_CERTIFICATE_PASSWORD` — пароль экспорта `.p12`.
+- `APPLE_NOTARY_ID`, `APPLE_NOTARY_TEAM_ID` и `APPLE_NOTARY_APP_PASSWORD` — учётная запись Apple, идентификатор команды и пароль приложения для `notarytool`.
+
+Перед публикацией проверьте ZIP на другом Mac, где SnowPlay ещё не запускали. Скачайте его браузером, распакуйте, перенесите приложение в Applications и откройте из Finder. После проверки опубликуйте черновик.
 
 Сохранены 63 оригинальных SVG и исходный манифест библиотеки. World-реестр содержит 63 собственных/производных дополнения; старый замок остаётся неиспользуемым архивным ресурсом. Всего 126 зарегистрированных ресурсов, 131 подготовленных источников текстур 1×/2×, 30 компонентов персонажей и машины в двух общих атласах 1024×1024. Каталог ресурсов не используется для вырезания спрайтов; конвертации SVG на кадре нет.
 
